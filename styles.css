@@ -1,0 +1,361 @@
+/* 1. VARIABLES GLOBALES */
+:root {
+    --p-rosa: #ffc8dd;
+    --p-lila: #cdb4db;
+    --p-azul: #a2d2ff;
+    --p-verde: #b9fbc0;
+    --p-amarillo: #fcf6bd;
+    --rosa-oscuro: #b185db;
+}
+
+/* 2. ESTILOS BASE Y FONDO ANIMADO */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow-x: hidden;
+}
+
+.bg-pastel-animated {
+    background: linear-gradient(-45deg, var(--p-rosa), var(--p-azul), var(--p-lila), var(--p-verde));
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 3. ESTRUCTURA DE PANTALLAS */
+.full-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.oculto { display: none !important; }
+
+/* 4. EL CUADRO MÁGICO (CENTRAL) */
+.cuadro-magico, .cuadro-glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    border: 4px dashed white; /* Borde punteado como pediste */
+    border-radius: 40px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* 5. DISEÑO DE FECHA (CALENDARIO) Y HORA (RELOJ) */
+.info-cita-diseno {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 25px 0;
+    gap: 15px;
+}
+
+.tarjeta-cita.fecha {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 110px;
+    border: 3px solid #ff4d6d;
+}
+
+.calendario-top {
+    background: #ff4d6d;
+    color: white;
+    font-size: 14px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+.dia-num { font-size: 35px; display: block; font-weight: bold; color: #333; }
+.dia-nombre { font-size: 14px; color: #777; padding-bottom: 5px; display: block; }
+
+.tarjeta-cita.hora {
+    background: var(--p-azul);
+    border-radius: 50%;
+    width: 100px; height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 5px solid white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+}
+
+.tarjeta-cita.hora:hover { transform: rotate(15deg); }
+
+.hora-texto { font-size: 22px; font-weight: bold; color: white; }
+.periodo { font-size: 12px; color: white; font-weight: bold; }
+
+/* 6. MAPA VIBRANTE */
+.mapa-vibrante {
+    width: 100%;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    position: relative;
+    margin: 20px 0;
+    border: 2px solid white;
+}
+
+.ruta-progreso {
+    position: absolute;
+    top: 50%; left: 10%;
+    height: 6px;
+    background: linear-gradient(90deg, #ff4d6d, var(--p-azul));
+    border-radius: 10px;
+    animation: llenarRuta 3s infinite ease-in-out;
+}
+
+@keyframes llenarRuta {
+    0% { width: 0%; opacity: 1; }
+    80% { width: 75%; opacity: 1; }
+    100% { width: 75%; opacity: 0; }
+}
+
+/* 7. BOTONES */
+/* RESET DE BOTONES PARA QUE NO SE VEAN GRISES */
+button {
+    border: none;
+    outline: none;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* BOTÓN PULSA AQUÍ (PÁGINA 1) */
+.btn-saltarin {
+    padding: 18px 45px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #d8b4fe; /* Lila pastel */
+    border-radius: 50px;
+    color: white;
+    box-shadow: 0 8px 0 #b185db; /* Sombra sólida para efecto 3D */
+    animation: saltitos 1.5s infinite ease-in-out;
+}
+
+/* BOTÓN SÍ VOY (PÁGINA 2) */
+.btn-si-brillante {
+    background-color: #b9fbc0; /* Verde pastel */
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #4a7c59; /* Texto verde oscuro suave */
+    box-shadow: 0 6px 0 #8edb96;
+    animation: latido 1.5s infinite;
+}
+
+/* BOTÓN NO GRACIAS (PÁGINA 2) */
+.btn-no-discreto {
+    background-color: #f0f0f0; 
+    color: #999;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 0 #dcdcdc;
+    margin-top: 10px;
+}
+
+/* BOTONES DE REGRESAR / VOLVER */
+.btn-volver-animado {
+    position: absolute; /* Permite moverlo libremente */
+    top: 20px;          /* Distancia desde el borde superior */
+    left: 20px;         /* Distancia desde el borde izquierdo */
+    
+    /* Estilo visual para que se vea como en tu foto */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: white;
+    border-radius: 30px;
+    color: #ff4d6d;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 1000;      /* Para que siempre esté por encima de todo */
+}
+
+
+/* EFECTO CUANDO SE PULSAN (PARA TODOS) */
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
+}
+
+/* 8. PANTALLAS ESPECIALES */
+.bg-triste { background: #4a4e69 !important; }
+.bg-muy-triste { background: #1a1a1a !important; color: white; }
+
+.contador-diseno {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff4d6d;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.img-lugar-glow {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 20px;
+    border: 5px solid white;
+    transition: 0.3s;
+}
+
+.img-lugar-glow:hover { transform: scale(1.05); }
+
+/* EFECTO LLUVIA */
+.lluvia-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+.gota {
+    position: absolute;
+    width: 2px; height: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    top: -20px;
+    animation: caer linear infinite;
+}
+@keyframes caer { to { transform: translateY(100vh); } }
+
+
+/* LLUVIA MEJORADA */
+.lluvia-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+}
+
+.gota {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: white; /* Gotas blancas para que resalten */
+    top: -20px;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to { transform: translateY(100vh); }
+}
+
+/* --- CONTENEDOR PRINCIPAL DEL MAPA --- */
+.mapa-vibrante {
+    width: 100%;
+    padding: 20px 0;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    margin: 20px 0;
+    border: 2px solid white;
+    /* Aseguramos que nada se salga del cuadro */
+    box-sizing: border-box; 
+}
+
+/* --- CONTENEDOR FLEX PARA ALINEAR TODO --- */
+.contenedor-ruta {
+    display: flex;
+    align-items: center; /* Centrado vertical */
+    justify-content: space-between; /* Tú a la izq, Destino a la der */
+    padding: 0 10px; /* Un poco de aire en los bordes */
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* --- DISEÑO DE LOS PINES (Icono + Texto) --- */
+.pin {
+    display: flex;
+    flex-direction: column; /* Icono arriba, texto abajo */
+    align-items: center; /* Centrado horizontal del texto con el icono */
+    text-align: center;
+    /* Ajustamos el ancho para que el texto largo no mueva el icono */
+    width: 80px; 
+    /* Forzamos que el flexbox no lo encoja ni estire */
+    flex-shrink: 0; 
+    flex-grow: 0;
+}
+
+/* --- AJUSTE ESPECÍFICO DE LOS ICONOS --- */
+.pin .icono {
+    font-size: 24px; /* Un poco más grandes para que luzcan */
+    margin-bottom: 2px;
+}
+
+/* --- AJUSTE ESPECÍFICO DEL TEXTO --- */
+.pin .etiqueta {
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+    /* Evita que el texto largo se rompa en líneas */
+    white-space: nowrap; 
+}
+
+/* --- LA BARRA DE FONDO (gris) --- */
+.barra-fondo {
+    flex-grow: 1; /* Esto hace que ocupe TODO el espacio sobrante entre pines */
+    height: 10px; /* Un poco más gruesa para que se vea bien */
+    background: #e0e0e0; /* Gris claro de fondo */
+    margin: 0 -15px; /* Un truco visual para que parezca que sale de debajo del pin */
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden; /* Corta la barra de progreso si se sale */
+    z-index: 1; /* Por debajo de los pines */
+}
+
+/* Ajuste de z-index para que los pines estén ARRIBA de la barra */
+.pin {
+    position: relative;
+    z-index: 2;
+}
+
+/* --- LA BARRA DE PROGRESO ANIMADA --- */
+.ruta-progreso {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0; /* Empieza en 0 */
+    background: linear-gradient(90deg, #ff4d6d, #a2d2ff); /* Degradado rosa-azul */
+    border-radius: 10px;
+    /* La animación fluida */
+    animation: llenarRuta 3s infinite ease-in-out; 
+}
+
+/* --- LA ANIMACIÓN DE RELLENO --- */
+@keyframes llenarRuta {
+    0% { width: 0%; }
+    100% { width: 100%; } /* Se llena al 100% */
+}

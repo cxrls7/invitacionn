@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-pastel-animated">
+
+    <section id="pantalla-invitacion" class="full-screen">
+        <button class="btn-volver-animado" onclick="location.href='index.html'">🏠 Volver</button>
+        
+        <div class="cuadro-magico">
+            <h2 class="titulo-animado">Carlitos te invita a este lugar:</h2>
+            
+            <div class="contenedor-foto">
+                <a href="https://www.wetsunday.net/" target="_blank">
+                    <img src="images.png" alt="Wet Sunday" class="img-lugar-glow">
+                </a>
+            </div>
+
+            <div class="mapa-vibrante">
+    <div class="contenedor-ruta">
+        <div class="pin origen">
+            <span class="icono">📍</span>
+            <span class="etiqueta">Tú</span>
+        </div>
+        
+        <div class="barra-fondo">
+            <div class="ruta-progreso"></div>
+        </div>
+        
+        <div class="pin destino">
+            <span class="icono">🏁</span>
+            <span class="etiqueta">Wet Sunday</span>
+        </div>
+    </div>
+</div>
+
+            <div class="info-cita-diseno">
+                <div class="tarjeta-cita fecha" onclick="abrirCalendario()">
+                    <div class="calendario-top">ABRIL</div>
+                    <div class="calendario-body">
+                        <span class="dia-num">25</span>
+                        <span class="dia-nombre">Sábado</span>
+                    </div>
+                </div>
+                <div class="tarjeta-cita hora" onclick="abrirReloj()">
+                    <div class="reloj-circulo">
+                        <span class="hora-texto">4:00</span>
+                        <span class="periodo">PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="botones-flex">
+                <button class="btn-si-brillante" onclick="cambiarPantalla('pantalla-si'); iniciarContador();">¡SIII! </button>
+                <button class="btn-no-discreto" onclick="cambiarPantalla('pantalla-segura'); activarLluvia();">Nah, gracias</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="pantalla-si" class="full-screen oculto">
+        <div class="cuadro-magico si-glow">
+            <h1 class="titulo-si">¡DIJISTE QUE SIII! </h1>
+            <p class="subtitulo">Contando los segundos...</p>
+            <div id="contador" class="contador-diseno"></div>
+            <button class="btn-volver-mini" onclick="location.reload()">Regresar</button>
+        </div>
+    </section>
+
+    <section id="pantalla-segura" class="full-screen oculto bg-triste">
+        <div id="lluvia-container" class="lluvia-container"></div>
+        <div class="cuadro-magico" style="z-index: 20;">
+            <h1 class="titulo-pregunta">¿Estás segura? 😢</h1>
+            <div class="botones-columna">
+                <button class="btn-si-brillante" onclick="detenerLluvia(); cambiarPantalla('pantalla-si'); iniciarContador();">¡Cambié de opinión! Sí voy</button>
+                <button class="btn-confirmar-no" onclick="cambiarPantalla('pantalla-final-triste')">QUE NO QUIERO</button>
+            </div>
+        </div>
+    </section>
+
+
+<section id="pantalla-final-triste" class="full-screen oculto bg-muy-triste">
+    <div class="lluvia-container"></div> <div class="cuadro-magico">
+        <h1 class="texto-final">Bueno sera en otra ocasión. </h1>
+        <p>Dale.</p>
+        <button class="btn-volver-mini" onclick="location.reload()">Te lo pensaste mejor?</button>
+    </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
